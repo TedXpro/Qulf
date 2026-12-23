@@ -1,0 +1,13 @@
+# Dictionaries, and whole and decimal numbers together.
+
+prices = {"coffee": 3.5, "bread": 2, "milk": 1.25}
+basket = ["coffee", "milk", "tea"]
+
+total = 0
+for item in basket:
+    if item in prices:
+        total += prices[item]
+    else:
+        print("Sorry, no {item} today")
+
+print("Total: {total}")

@@ -1,0 +1,7 @@
+# WRONG ON PURPOSE: the last line joins text and a number.
+# The compiler must find this before the program runs.
+ages = [31, 24, 45]
+total = 0
+for age in ages:
+    total += age
+print("Total: " + total)

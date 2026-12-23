@@ -1,0 +1,17 @@
+# Tea takes 3 seconds and toast takes 2. Together they take 3, not 5.
+
+fn make_tea():
+    print("Boiling water...")
+    pause(3)
+    return "tea"
+
+fn make_toast():
+    print("Toasting bread...")
+    pause(2)
+    return "toast"
+
+together:
+    tea = make_tea()
+    toast = make_toast()
+
+print("Breakfast is ready: {tea} and {toast}")

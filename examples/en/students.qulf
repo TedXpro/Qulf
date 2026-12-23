@@ -1,0 +1,29 @@
+# Classes, and a list that holds different kinds of values.
+
+class Person:
+    name
+    age
+
+    fn text():
+        return "{name} ({age})"
+
+class Student(Person):
+    grades = []
+
+    fn average():
+        return sum(grades) / len(grades)
+
+sara = Student("Sara", 21)
+sara.grades.add(90)
+sara.grades.add(85.5)
+print("{sara} has an average of {sara.average()}")
+
+# Every value is an Object, so one list can hold them all.
+things = [7, "coffee", 2.5, true, sara]
+for thing in things:
+    if thing is Number:
+        print("{thing} doubled is {thing * 2}")
+    elif thing is Text:
+        print("{thing} has {len(thing)} letters")
+    else:
+        print(thing)

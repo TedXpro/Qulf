@@ -1,0 +1,7 @@
+# WRONG ON PURPOSE: two lines that run at the same time change 'total'.
+# The compiler must find this before the program runs.
+total = 0
+together:
+    total = total + 10
+    total = total + 20
+print(total)

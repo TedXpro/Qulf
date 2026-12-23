@@ -1,0 +1,9 @@
+# The smallest programs are one line. This one is a little longer.
+
+fn greet(name):
+    print("Hello {name}!")
+
+greet("Sara")
+
+repeat 3 times:
+    print("Welcome to Qulf")

@@ -1,0 +1,21 @@
+# Asks for up to 5 numbers, then shows them and the sum of the even ones.
+
+fn sum_even(values):
+    total = 0
+    for value in values:
+        if value % 2 == 0:
+            total += value
+    return total
+
+limit = 5
+count = input_number("How many values do you want to enter? ")
+while count > limit:
+    print("{limit} is the maximum amount allowed")
+    count = input_number("How many values do you want to enter? ")
+
+values = []
+for i in 1 to count:
+    values.add(input_number("Enter value {i}: "))
+
+print("The values are {values}")
+print("The sum of even values is {sum_even(values)}")
