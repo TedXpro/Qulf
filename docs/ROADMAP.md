@@ -5,8 +5,8 @@ Every step ends with something that runs and is tested. Before each one there ar
 | Step | What gets built | Decisions to make first | Done when | Status |
 | --- | --- | --- | --- | --- |
 | 0. Foundation | Structure, language description, words in both languages | The ten choices in [Decisions](DECISIONS.md) | Tests run, documents agree with the code | **Done** |
-| 1. Lexer | Source text to tokens, indentation, `{ }` inside text, first messages | How a message looks | `qulf tokens file.qulf` gives the same kinds of tokens, in the same order, for both versions of every example | Next |
-| 2. Parser | Tokens to a syntax tree | Stop at the first mistake or report several | `qulf tree file.qulf` prints the tree of every example | |
+| 1. Lexer | Source text to tokens, indentation, `{ }` inside text, first messages | How a message looks | `qulf tokens file.qulf` gives the same kinds of tokens, in the same order, for both versions of every example | **Done** |
+| 2. Parser | Tokens to a syntax tree | Stop at the first mistake or report several | `qulf tree file.qulf` prints the tree of every example | Next |
 | 3. Meaning | What every value is, on every line | How strict the warnings are, how much a message teaches | `mistake_text.qulf` is explained, and the correct examples are accepted | |
 | 4. Steps | Tree to IR, first optimizations | Which optimizations are worth having | `qulf ir file.qulf` prints the steps | |
 | 5. Assembly | Numbers, text, lists and functions in MIPS32, and a simulator to run it | How registers are given out | **`even_sum.qulf` runs in the simulator and in MARS, with the same output** | |

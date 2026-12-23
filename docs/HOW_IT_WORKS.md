@@ -49,7 +49,7 @@ Text such as `"Total: {total}"` needs memory for the same reason: what is inside
 
 **Where Amharic comes in.** `for` and `ለእያንዳንዱ` both become the token `FOR`. No later phase needs to know that Qulf has two languages, apart from recognising the built-in names.
 
-**Mistakes found here:** a character that is not part of the language, text with no closing quote, indentation that matches no earlier level.
+**Mistakes found here:** a character that is not part of the language, text with no closing quote, a bracket that is never closed, indentation that matches no earlier level.
 
 ## 2. Syntax analysis: tokens to a tree
 
@@ -67,7 +67,7 @@ Assign
 
 **How it is done.** Qulf uses *recursive descent*: one function per grammar rule, each calling the others. The grammar is designed so that the parser always knows what to do by looking at just the next token.
 
-**Mistakes found here:** a missing `:`, an unclosed bracket, `x = = 5`.
+**Mistakes found here:** a missing `:`, a closing bracket too many, `x = = 5`.
 
 ## 3. Semantic analysis: does it make sense?
 

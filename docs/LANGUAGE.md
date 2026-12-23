@@ -8,7 +8,7 @@ Version 1, draft. Examples use the English words; every one can also be written 
 print("Hello")
 ```
 
-That is the whole program. It runs from the first line to the last. Blocks are formed by indentation, a comment starts with `#`, and files end in `.qulf`.
+That is the whole program. It runs from the first line to the last. Blocks are formed by indentation, with spaces or tabs but not a mix of both. A comment starts with `#`, and files end in `.qulf`.
 
 ## Values
 
@@ -73,7 +73,7 @@ The compiler also reports a variable that is used before it has a value. If a va
 
 ## Text
 
-Anything inside `{ }` is worked out and placed in the text. No special letter is needed in front:
+Text goes between double quotes, on one line. Anything inside `{ }` is worked out and placed in the text. No special letter is needed in front:
 
 ```python
 print("{name} is {age} years old")
