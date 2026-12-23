@@ -15,7 +15,7 @@
 | `DEDENT` | a line returns to an earlier level; one token per level closed |
 | `EOF` | the end of the file |
 
-Blank lines and comments produce no tokens. Inside `( )`, `[ ]` and `{ }`, line ends and indentation are ignored, so long lists can be split over several lines.
+Blank lines and comments produce no tokens. Inside `( )`, `[ ]` and `{ }`, line ends and indentation are ignored, so long lists can be split over several lines. A line that begins with a keyword such as `for` or `return` cannot be inside brackets, so there the lexer reports the open bracket and starts a new statement.
 
 ## Program
 

@@ -32,6 +32,9 @@ These were filled in while writing the [language description](LANGUAGE.md). Each
 | 17 | There is no `None` in version 1 | Forgetting to check for it is one of the most common causes of crashes in Python. |
 | 18 | A whole number that grows too large stops the program | A clear failure is better than a silently wrong number. |
 | 19 | Memory is not reused in version 1 | Automatic clean-up is a project of its own. Long-running programs may run out of memory until it exists. |
+| 20 | Text uses double quotes only | One way to write it. Single quotes are recognised and explained. |
+| 21 | Messages use the language most of the program is written in | Nothing to configure. |
+| 22 | The lexer continues after a mistake | Several mistakes can be fixed at once. Mistakes that only follow from another one are left out. |
 
 ## Things learned from testing
 

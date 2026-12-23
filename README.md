@@ -2,7 +2,7 @@
 
 **A programming language as easy to write as Python, that finds your mistakes before the program runs. Write it in English or Amharic.**
 
-> **Status: design stage.** The language is specified and the project is set up. The compiler itself is not written yet; see the [roadmap](docs/ROADMAP.md).
+> **Status: in development.** The first phase of the compiler, the lexer, works. Programs cannot run yet; see the [roadmap](docs/ROADMAP.md).
 
 ```python
 class Student:
@@ -107,4 +107,10 @@ Requires Node 22.7 or newer.
 npm install
 npm test
 npm run typecheck
+```
+
+To see what the lexer makes of a program:
+
+```sh
+npm run -s qulf tokens examples/en/hello.qulf
 ```
