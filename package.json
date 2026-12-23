@@ -8,6 +8,7 @@
     "node": ">=22.7"
   },
   "scripts": {
+    "qulf": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/cli/main.ts",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"tests/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
