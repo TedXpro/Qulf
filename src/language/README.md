@@ -1,5 +1,8 @@
 # language
 
-The words of Qulf in English and Amharic, in one table. The lexer uses it to recognise keywords, and the semantic phase uses it to recognise built-in names and methods.
+| File | Contains |
+| --- | --- |
+| [`vocabulary.ts`](vocabulary.ts) | the words of Qulf in English and Amharic |
+| [`detect.ts`](detect.ts) | which of the two languages a program is written in |
 
 See [Keywords](../../docs/KEYWORDS.md).

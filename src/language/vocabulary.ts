@@ -9,6 +9,9 @@
  * phases do not need to know which language a program was written in.
  */
 
+/** The languages a program can be written in: English and Amharic. */
+export type Language = "en" | "am";
+
 /** Words with a fixed role in the grammar. They can never be used as names. */
 export const KEYWORDS = {
   // Definitions
