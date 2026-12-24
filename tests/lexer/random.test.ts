@@ -2,15 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { lex } from "../../src/lexer/lexer.ts";
-
-/** A small random number generator, so that every run tests the same programs. */
-function createRandom(seed: number): (limit: number) => number {
-  let state = seed;
-  return (limit) => {
-    state = (Math.imul(state, 1103515245) + 12345) & 0x7fffffff;
-    return (state >>> 8) % limit;
-  };
-}
+import { createRandom } from "../support/random.ts";
 
 const PIECES = [
   "if", "ለእያንዳንዱ", "name", "ስም", "1", "2.5", ".", '"', "'", "{", "}", "(", ")", "[", "]", "\\", "\n", "\n    ",
@@ -40,7 +32,9 @@ test("any input at all gives well-formed tokens", () => {
 });
 
 test("deeply nested mistakes do not slow the lexer down", () => {
-  const start = performance.now();
+  // The time of the processor, because other programs can be busy as well.
+  const start = process.cpuUsage();
   lex('"{'.repeat(1_000));
-  assert.ok(performance.now() - start < 1_000);
+  const { user } = process.cpuUsage(start);
+  assert.ok(user < 2_000_000, `It took ${user / 1000} ms`);
 });

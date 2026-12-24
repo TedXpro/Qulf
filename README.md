@@ -2,7 +2,7 @@
 
 **A programming language as easy to write as Python, that finds your mistakes before the program runs. Write it in English or Amharic.**
 
-> **Status: in development.** The first phase of the compiler, the lexer, works. Programs cannot run yet; see the [roadmap](docs/ROADMAP.md).
+> **Status: programs run.** The whole compiler works, from source text to MIPS32 assembly, with a simulator to run it. A web page to try it in is next; see the [roadmap](docs/ROADMAP.md).
 
 ```python
 class Student:
@@ -32,7 +32,7 @@ for age in ages:
 print("Total: " + total)
 ```
 
-Qulf is designed to tell you before it starts, without you ever writing down a type:
+Qulf tells you before it starts, without you ever writing down a type:
 
 ```text
 mistake_text.qulf, line 7
@@ -42,7 +42,7 @@ mistake_text.qulf, line 7
           Text        Whole
 
 You are joining text and a number.
-Try: print("Total: {total}")
+Try: "Total: {total}"
 ```
 
 ### It does things together, safely
@@ -90,8 +90,9 @@ src/
   semantics/     phase 3: works out what every value is, and finds mistakes
   ir/            phase 4: syntax tree ->  simple steps, then optimization
   codegen/       phase 5: simple steps -> MIPS32 assembly
-  runtime/       assembly added to every program: objects, text, lists, together
+  runtime/       assembly that programs need: objects, text, lists, together
   simulator/     runs the assembly
+  compiler.ts    runs the phases one after the other
   cli/           the `qulf` command
 tests/           mirrors src/
 examples/        the same programs in English (en/) and Amharic (am/)
@@ -109,8 +110,26 @@ npm test
 npm run typecheck
 ```
 
-To see what the lexer makes of a program:
+Run a program, or only look for mistakes in it:
+
+```sh
+npm run -s qulf run examples/en/hello.qulf
+npm run -s qulf check examples/en/mistake_text.qulf
+```
+
+See what each phase of the compiler makes of it:
 
 ```sh
 npm run -s qulf tokens examples/en/hello.qulf
+npm run -s qulf tree examples/en/hello.qulf
+npm run -s qulf ir examples/en/hello.qulf
+npm run -s qulf asm examples/en/hello.qulf
 ```
+
+## How it is tested
+
+- **Against Python.** Random programs are written in Qulf and in Python at the same time, and must print the same.
+- **Against MARS.** The assembly runs in our simulator and in [MARS](https://dpetersanderson.github.io/), a MIPS simulator used in teaching, and must do exactly the same. Set `QULF_MARS` to the path of the MARS `.jar` file to include this; it needs Java.
+- **Against itself.** Every program must behave the same with and without the optimizer.
+- **Against damage.** Example programs with words removed, repeated and swapped must be explained or run, but never break the compiler.
+- **Every message** the compiler can give has a small program that causes it.

@@ -69,6 +69,8 @@ for thing in things:
         print("{thing} has {len(thing)} letters")
 ```
 
+This works for variables. To check a field or an item, put it in a variable first.
+
 The compiler also reports a variable that is used before it has a value. If a variable is given a value but never used, it warns, and suggests a similar name in case it was a spelling mistake.
 
 ## Text
@@ -97,7 +99,9 @@ From loosest to tightest:
 
 `total += 5` is short for `total = total + 5`. The same works with `-=`, `*=` and `/=`.
 
-A `Whole` goes from -2147483648 to 2147483647.
+A `Whole` goes from -2147483648 to 2147483647. Calculating with a `Whole` and a `Decimal` gives a `Decimal`. `%` has the sign of the number after it, so `-1 % 7` is `6`.
+
+Decimals are shown with up to 15 digits, and always with a point: `0.1 + 0.2` shows `0.3`, and `4 / 2` shows `2.0`. Very large and very small ones are shown as in `1e+16`, which is 1 with 16 zeros.
 
 ## Choosing and repeating
 
@@ -121,6 +125,8 @@ for name in names:
 while x > 0:
     x -= 1
 ```
+
+A condition must be `true` or `false`. For a number, compare it with something, as in `x > 0`.
 
 If the end of a range is before its start, the loop does not run. `break`, `continue` and `pass` work as in Python.
 
@@ -160,6 +166,8 @@ for item, price in prices:
 | `x.remove(value)` | removes the first one that is equal | removes that key |
 | `x.get(key, other)` | | the value, or `other` if the key is missing |
 
+The keys of a dictionary can be `Text`, numbers or `Bool`. They stay in the order in which they were added.
+
 ## Classes
 
 ```python
@@ -186,7 +194,7 @@ print(sara)                    # Sara (22)
 - **A starting value is fresh for every object**, so two students never share one `grades` list by accident.
 - **Methods use fields by name.** There is no `self`. A method's own variables cannot have the same name as a field.
 - **`class Student(Person)`** builds on another class. A class without a parent builds on `Object`.
-- **`text`** decides how an object looks when printed. Every object has it, and a class can replace it.
+- **`text`** decides how an object looks when printed. Every object has it, and a class can replace it. Without that, `sara` would be shown as `Student(name: "Sara", age: 22, grades: [90])`.
 - **Two objects are equal** when they have the same class and their fields are equal.
 
 ## Doing things together
@@ -213,6 +221,7 @@ together:
 - **The keyboard counts as something shared**, so only one line may ask for input.
 - **Sometimes the compiler cannot be sure** that two lines are independent. Then it refuses, and says what made it unsure.
 - **`return`, `break` and `continue` cannot jump out** of a `together` block.
+- **Lines take turns when one of them pauses.** While a line calculates or asks for input, the others wait.
 
 ## Built-in functions
 
@@ -224,7 +233,7 @@ together:
 | `len(x)` | how many items are in a list or dictionary, or letters in a text |
 | `sum(list)` | adds up a list of numbers |
 | `pause(seconds)` | waits |
-| `Number(x)`, `Text(x)` | turns a value into that kind |
+| `Number(x)`, `Text(x)` | turns a value into that kind. `Number("42")` is a `Whole`, `Number("4.2")` a `Decimal` |
 
 Built-in names cannot be used for your own variables, functions or classes.
 
