@@ -34,8 +34,21 @@ These were filled in while writing the [language description](LANGUAGE.md). Each
 | 19 | Memory is not reused in version 1 | Automatic clean-up is a project of its own. Long-running programs may run out of memory until it exists. |
 | 20 | Text uses double quotes only | One way to write it. Single quotes are recognised and explained. |
 | 21 | Messages use the language most of the program is written in | Nothing to configure. |
-| 22 | The lexer continues after a mistake | Several mistakes can be fixed at once. Mistakes that only follow from another one are left out. |
+| 22 | The lexer and the parser continue after a mistake | Several mistakes can be fixed at once. Mistakes that only follow from another one are left out. |
+| 23 | A condition must be `true` or `false` | In Python, `if x:` also works for numbers, text and lists, and it is easy to forget what counts as true. |
+| 24 | Decimals are shown with at most 15 digits, and always with a point | `0.1 + 0.2` shows `0.3`, as people expect, and `2.0` shows that it is a `Decimal`. |
+| 25 | `Whole` and `Decimal` can be mixed | The result is a `Whole` only if both are. `//` always gives a `Whole`, because it counts how often something fits. |
+| 26 | `%` has the sign of the number after it | As in Python: `-1 % 7` is `6`, which is what is needed for days of the week and positions in a circle. |
+| 27 | Dictionary keys are text, numbers or bools, and keep their order | A list could change while it is a key. `2` and `2.0` are equal, so they are the same key. |
+| 28 | The lines of `together` take turns only when one of them pauses | The same program always does the same. Two lines that only calculate are not faster together. |
+| 29 | Hints never stop a program | An unused variable is suspicious, but it can be part of a program that is being written. |
+| 30 | A running program answers in the language it is written in | `true` is shown as `እውነት` in an Amharic program, and its mistakes are explained in Amharic. |
+| 31 | A function that is used in more than 20 ways is checked for all further ones at once | Otherwise, a function that calls itself with a new kind every time could be checked forever. |
 
 ## Things learned from testing
 
-**MARS and Amharic.** MARS 4.5 accepts Amharic names for data, but `.asciiz "ቁልፍ"` prints as `AM`, because it keeps only the low byte of each character. Writing the text as UTF-8 with `.byte`, and starting Java with `-Dstdout.encoding=ISO-8859-1`, prints it correctly. The code generator will therefore write text as bytes.
+**MARS and Amharic.** MARS 4.5 keeps only the low byte of each character in `.ascii "ቁልፍ"`, so it prints `AM`. The code generator therefore writes such text as UTF-8 with `.byte`, as numbers from -128 to 127, because MARS warns about larger ones. The program shows it with system call 15, which writes bytes to the screen without changing them.
+
+**A mistake that hid itself.** After a mistake, the compiler treats the result as unknown and says nothing more about it. In `a[0] += 1`, with text in the list, that unknown result went back into the same list. The next time the compiler looked, it saw something unknown and stayed silent, and the program was accepted. Now an unknown part never excuses the known ones, and a program with anything unknown in it can no longer be accepted.
+
+**Two places at one address.** The table of places had one row for the call before a division, and one for the division itself. Both had the same address when nothing was between them, and the wrong one was found. Comparing thousands of random programs with Python found it; no test written by hand had.
