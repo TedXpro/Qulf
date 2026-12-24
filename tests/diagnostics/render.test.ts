@@ -42,7 +42,8 @@ test("the marks line up after tabs and combined letters", () => {
 
 test("every message is written in both languages", () => {
   for (const id of Object.keys(MESSAGES) as MessageId[]) {
-    const message = (MESSAGES[id] as (...details: string[]) => Message)("x", "y");
+    const detail = Object.assign("x", { en: "x", am: "ሀ" });
+    const message = (MESSAGES[id] as (...details: unknown[]) => Message)(detail, detail, detail);
     assert.match(message.am.problem, /\p{Script=Ethiopic}/u, id);
     assert.match(message.am.help, /\p{Script=Ethiopic}/u, id);
     assert.doesNotMatch(message.en.problem + message.en.help, /\p{Script=Ethiopic}/u, id);

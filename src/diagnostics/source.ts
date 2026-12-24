@@ -27,6 +27,6 @@ export class SourceFile {
   line(number: number): { start: number; text: string } {
     const start = this.#lineStarts[number - 1] ?? this.text.length;
     const end = this.#lineStarts[number] ?? this.text.length;
-    return { start, text: this.text.slice(start, end).replace(/\r?\n$/, "") };
+    return { start, text: this.text.slice(start, end).replace(/\r?\n$/, "").replaceAll("\r", " ") };
   }
 }
