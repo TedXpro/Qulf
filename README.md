@@ -2,7 +2,9 @@
 
 **A programming language as easy to write as Python, that finds your mistakes before the program runs. Write it in English or Amharic.**
 
-> **Status: programs run.** The whole compiler works, from source text to MIPS32 assembly, with a simulator to run it. A web page to try it in is next; see the [roadmap](docs/ROADMAP.md).
+> **[Try it in your browser](https://yohannes-woldeyes.vercel.app/work/qulf/)**: edit a program, run it, and see what each phase of the compiler makes of it.
+>
+> **Status: programs run.** The whole compiler works, from source text to MIPS32 assembly, with a simulator to run it. See the [roadmap](docs/ROADMAP.md) for what was built, step by step.
 
 ```python
 class Student:
@@ -96,7 +98,7 @@ src/
   cli/           the `qulf` command
 tests/           mirrors src/
 examples/        the same programs in English (en/) and Amharic (am/)
-playground/      the compiler running in a web page
+playground/      about the web page that runs the compiler
 docs/            the documents listed above
 ```
 
@@ -133,3 +135,7 @@ npm run -s qulf asm examples/en/hello.qulf
 - **Against itself.** Every program must behave the same with and without the optimizer.
 - **Against damage.** Example programs with words removed, repeated and swapped must be explained or run, but never break the compiler.
 - **Every message** the compiler can give has a small program that causes it.
+
+## License
+
+Released under the [MIT License](LICENSE).
